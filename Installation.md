@@ -6,7 +6,6 @@
 
 ## Installation
 1. [Install and configure Theos](https://github.com/theos/theos/wiki/Installation)
-* Extract and decrypt your target app. Save as a .ipa
 * Clone this project to your computer (use `git clone --recursive` because the repository has submodules)
 * Install the module and template by runnning `./install`
 * Install [**optool**](https://github.com/alexzielenski/optool/releases/latest) and [**ios-deploy**](https://github.com/phonegap/ios-deploy#installation) in any directory in your PATH
