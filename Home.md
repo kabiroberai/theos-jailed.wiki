@@ -1,6 +1,6 @@
 Theos Jailed is a module for Theos designed to work with apps on non-jailbroken iOS devices. For the original (iOS 8/9) theos-jailed, see https://github.com/BishopFox/theos-jailed.
 
-##Features
+## Features
 * You use it just as you would for a regular tweak (edit Tweak.xm and then `make package install`)
 * It patches App Store apps (.ipa files) to load your tweak, Cycript, etc
 * It re-signs the patched app using your Apple iOS Developer certificate
