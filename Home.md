@@ -8,4 +8,4 @@ Theos Jailed is a module for Theos designed to work with apps on non-jailbroken 
 * You can remotely attach to Cycript using `cycript -r hostname:31337`
 * You can easily convert your tweak into an Extensify Exo (set `PACKAGE_FORMAT=exo`)
 
-To begin developing your first jailed tweak, head over to Installation.
+To begin developing your first jailed tweak, head over to [Installation](https://github.com/kabiroberai/theos-jailed/wiki/Installation).
