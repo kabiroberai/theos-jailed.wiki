@@ -1,7 +1,6 @@
 ## Requirements
 * iOS device
-* Apple Developer account
-* Xcode with the iOS SDK
+* Xcode and the iOS SDK
 * Patience and luck
 
 ## Installation
