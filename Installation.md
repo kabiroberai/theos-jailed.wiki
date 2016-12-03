@@ -9,5 +9,13 @@
 * Install the module and template by runnning `./install`
 * Install [**ios-deploy**](https://github.com/phonegap/ios-deploy#installation) in any directory in your PATH
 
-## Updating Theos Jailed
-Like Theos, Theos Jailed utilises a [rolling release](https://en.wikipedia.org/wiki/Rolling_release) model, meaning the latest commit to the Git repo is the latest version available. You can update Theos Jailed by running `./update` in the directory where you initially cloned the repository. You should do this every once in a while to keep the repository up to date with the latest changes in Theos.
+## Updating
+Like Theos, Theos Jailed utilises a [rolling release](https://en.wikipedia.org/wiki/Rolling_release) model, meaning the latest commit to the Git repo is the latest version available. You should update Theos Jailed every once in a while to keep the repository up to date with the latest changes in Theos. This can be done simply by switching to a directory containing a Theos Jailed makefile and then running:
+
+    $ make update-jailed
+
+If this doesn't work, you may be running an older version of Theos Jailed. In this case, run `./update` in the directory where you initially cloned the repository, which will allow you to run `make update-jailed` in the future.
+
+If the Theos Jailed module is enabled, running `make update-theos` will also automatically update Theos Jailed.
+
+**Note**: You must not delete the directory where you originally cloned Theos Jailed to be able to update.
