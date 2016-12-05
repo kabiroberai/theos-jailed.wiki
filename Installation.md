@@ -4,7 +4,7 @@
 * Patience and luck
 
 ## Installation
-1. [Install and configure Theos](https://github.com/theos/theos/wiki/Installation)
+1. [Install and configure Theos](https://github.com/theos/theos/wiki/Installation). Make sure you set the correct permissions on the `theos` directory, otherwise you will encounter errors
 * Clone this project to your computer (use `git clone --recursive` because the repository has submodules)
 * Install the module and template by runnning `./install`
 * Install [**ios-deploy**](https://github.com/phonegap/ios-deploy#installation) in any directory in your PATH
