@@ -11,8 +11,17 @@ Make sure that you have [installed](https://github.com/kabiroberai/theos-jailed/
 * Optionally create a `Resources` folder, which will be merged with the app bundle. If this directory contains an `Info.plist`, the keys will be merged too
 * Run `make info` and follow the instructions to create a Provisioning Profile
 * Run `make package install [PROFILE=<your.bundle.id | file.mobileprovision>]`. Omit `PROFILE=...` to use Xcode's Wildcard App ID
-    * Set `TWEAK_NAME_USE_CYCRIPT=1` to be able to remotely attach to Cycript using `cycript -r hostname:31337`
-    * Set `TWEAK_NAME_USE_FISHHOOK=1` to use [fishhook](https://github.com/facebook/fishhook) (remember to `#import <fishhook.h>` as well)
+
+## Using builtin addons
+The following variables can be set either in `Makefile` or when running the `make` command (`make [...] VARIABLE=value`). Replace `TWEAK_NAME` with your tweak's name, spelled exactly the way it is in `Makefile`. Run `grep TWEAK_NAME Makefile` to see the tweak name.
+### Cycript
+Set `TWEAK_NAME_USE_CYCRIPT=1` to be able to remotely attach to Cycript using `cycript -r hostname:31337`.
+### Fishhook
+Set `TWEAK_NAME_USE_FISHHOOK=1` to use [fishhook](https://github.com/facebook/fishhook). Remember to `#import <fishhook.h>` as well.
+### FLEX
+Set `TWEAK_NAME_USE_FLEX=1` to use [FLEX](https://github.com/Flipboard/FLEX).
+### Extensify Exo
+Set `PACKAGE_FORMAT=exo` to package your project as an [Extensify](https://extensify.io/) Exo instead of a .ipa.
 
 ## Injecting a Cydia tweak
 You can easily inject a tweak available on Cydia into an app of your choice, in only a few steps. 
@@ -58,9 +67,3 @@ If you have a .dylib file, follow the instructions in [Dynamic frameworks](#dyna
 * Follow steps 2 to 6 of [Static frameworks](#static-frameworks), but replace `-F.` with `-FResources/Frameworks` in step 3
 
 **Note**: Dynamic frameworks don't seem to be working correctly right now. I'll update this page with more details once the issue is fixed.
-
-## Making an Extensify Exo
-Theos Jailed makes it extremely easy to package a project as an [Extensify](https://extensify.io/) Exo.
-
-1. Run `make package PACKAGE_FORMAT=exo`
-* The exo will now be packaged as a .zip file in your project's `packages` directory. You can run `make show` to view it
