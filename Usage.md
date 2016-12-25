@@ -8,9 +8,25 @@ Make sure that you have [installed](https://github.com/kabiroberai/theos-jailed/
 * Enter an absolute or relative path to your decrypted .ipa file
 * Change into your new tweak directory (eg. `cd ~/Desktop/mytweak`)
 * Edit Tweak.xm as necessary
-* Optionally create a `Resources` folder, which will be merged with the app bundle. If this directory contains an `Info.plist`, the keys will be merged too
 * Run `make info` and follow the instructions to create a Provisioning Profile
 * Run `make package install [PROFILE=<your.bundle.id | file.mobileprovision>]`. Omit `PROFILE=...` to use Xcode's Wildcard App ID
+
+**Note**: Unless specified otherwise, the rest of this page requires that you `cd` into your tweak's root directory before running any commands.
+
+## Adding Resources
+If you want to add custom resources to your project, you can create a `Resources` folder, and add any files to it. If you add an `Info.plist` file to `Resources`, its keys will be **merged** with the app's `Info.plist`. However, since the most common use of merging an `Info.plist` is setting a custom display name and bundle ID, you can also do that using the `DISPLAY_NAME` and `BUNDLE_ID` variables.
+
+Since Theos Jailed merges the `Resources` folder with the app's root directory, it will override any existing files with a clashing name. Due to this, it is highly recommended that you create a `<tweak name>.bundle` folder in `Resources` to add custom files. To access your tweak's bundle, add the following to the top of `Tweak.xm`:
+
+```objc
+const NSBundle* kTweakBundle = [NSBundle bundleWithPath: [[NSBundle mainBundle] pathForResource: @"tweak name" ofType: @"bundle"]];
+```
+
+And to access files inside the bundle, use:
+
+```objc
+[kTweakBundle pathForResource: @"name" ofType: @"extension"]
+```
 
 ## Using builtin addons
 The following variables can be set either in `Makefile` or when running the `make` command (`make [...] VARIABLE=value`). Replace `TWEAK_NAME` with your tweak's name, spelled exactly the way it is in `Makefile`. Run `grep TWEAK_NAME Makefile` to see the tweak name.
