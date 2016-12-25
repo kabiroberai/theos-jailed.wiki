@@ -19,7 +19,7 @@ If you want to add custom resources to your project, you can create a `Resources
 Since Theos Jailed merges the `Resources` folder with the app's root directory, it will override any existing files with a clashing name. Due to this, it is highly recommended that you create a `<tweak name>.bundle` folder in `Resources` to add custom files. To access your tweak's bundle, add the following to the top of `Tweak.xm`:
 
 ```objc
-const NSBundle* kTweakBundle = [NSBundle bundleWithPath: [[NSBundle mainBundle] pathForResource: @"tweak name" ofType: @"bundle"]];
+NSBundle* const kTweakBundle = [NSBundle bundleWithPath: [[NSBundle mainBundle] pathForResource: @"tweak name" ofType: @"bundle"]];
 ```
 
 And to access files inside the bundle, use:
