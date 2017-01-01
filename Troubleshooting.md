@@ -22,8 +22,6 @@ You get an error message containing the word "codesign", "sign", "entitlements",
 * Set `DEV_CERT_NAME` to your certificate's name if you need to use a particular certificate, although this isn't required anymore because the certificate is extracted from the profile
 * Set `CODESIGN_IPA=0` to disable codesigning completely. If this solves the problem, you can use [Cydia Impactor](http://www.cydiaimpactor.com) to install your app, or [iOS App Signer](https://dantheman827.github.io/ios-app-signer/) along with Xcode to do the same. If either of the two apps works, it is still recommended that you create an issue so that the problem within Theos Jailed can be resolved
 
-**Note**: If you use Cydia Impactor to install the app, you must disable CydiaSubstrate by setting `<tweak name>_USE_SUBSTRATE=0`. This seems to be a bug with Impactor itself.
-
 ## Make requires ios-deploy
 ### Diagnosis
 You get an error saying "/Applications/Xcode.app/Contents/Developer/usr/bin/make requires ios-deploy"
