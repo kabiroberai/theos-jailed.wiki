@@ -28,6 +28,9 @@ And to access files inside the bundle, use:
 [kTweakBundle pathForResource: @"name" ofType: @"extension"]
 ```
 
+## Distributing your tweak
+When you're happy with what you've made and want to distribute the ipa, run `make package FINALPACKAGE=1`. This will increase compression and remove any debug-specific addons such as Cycript (note that you can explicitly re-enable this using `TWEAK_NAME_USE_CYCRIPT=1`).
+
 ## Using builtin addons
 The following variables can be set either in `Makefile` or when running the `make` command (`make [...] VARIABLE=value`). Replace `TWEAK_NAME` with your tweak's name, spelled exactly the way it is in `Makefile`. Run `grep TWEAK_NAME Makefile` to see the tweak name.
 ### Cycript
