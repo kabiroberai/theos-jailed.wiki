@@ -50,8 +50,9 @@ Set `PACKAGE_FORMAT=exo` to package your project as an [Extensify](https://exten
 3. Extract and decrypt the app targeted by the Cydia tweak. Save as a .ipa
 4. Create a new Theos project with the `jailed` template, using the decrypted .ipa
 5. Copy the unpacked tweak at `destination/Library/MobileSubstrate/DynamicLibraries/tweak-name.dylib` to the root folder of your project, replacing `tweak-name` with the name of the tweak you downloaded
-6. Add `TWEAK_NAME_INJECT_DYLIBS = tweak-name.dylib` to the top of `Makefile`. Doing this still compiles `Tweak.xm`, so you can add your own changes too
-7. Follow step 9 and 10 of [General usage](#general-usage)
+6. Run `install_name_tool -change /Library/Frameworks/CydiaSubstrate.framework/CydiaSubstrate @rpath/CydiaSubstrate.framework/CydiaSubstrate tweak-name.dylib`. Once you do this, you cannot set `TWEAK_NAME_USE_SUBSTRATE` to false
+7. Add `TWEAK_NAME_INJECT_DYLIBS = tweak-name.dylib` to the top of `Makefile`. Doing this still compiles `Tweak.xm`, so you can add your own changes too
+8. Follow step 9 and 10 of [General usage](#general-usage)
 
 ### Changing the install path of the the dylib
 You may want to change the install location of `tweak-name.dylib` in the app directory (eg. `Foo.app/MyFrameworks` instead of `Foo.app/Frameworks`). To do this, set the `COPY_PATH` variable to the path you want in your `Makefile`. The default value for this is `Frameworks`. If you do this, you will also need to update any dependency's location respectively. In this example, you'd need to replace `Frameworks` with `MyFrameworks` in steps 3 and 4 of [Adding dependencies](#adding-dependencies).
