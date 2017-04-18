@@ -3,7 +3,7 @@ Make sure that you have [installed](https://github.com/kabiroberai/theos-jailed/
 
 1. Extract and decrypt your target app. Save as a .ipa
 2. Change to the base directory for your tweak (eg. `cd ~/Desktop`)
-3. Run `nic.pl` and choose the **jailed** template
+3. Run `nic.pl` and choose the **jailed** template (or run `nic.pl -t iphone/jailed` to choose it automatically)
 4. Enter a name and bundle ID for your tweak
 5. Enter an absolute or relative path to your decrypted .ipa file
 6. Change into your new tweak directory (eg. `cd ~/Desktop/mytweak`)
