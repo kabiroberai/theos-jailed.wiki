@@ -39,6 +39,8 @@ Set `TWEAK_NAME_USE_CYCRIPT=1` to be able to remotely attach to Cycript using `c
 Set `TWEAK_NAME_USE_FISHHOOK=1` to use [fishhook](https://github.com/facebook/fishhook). Remember to `#import <fishhook.h>` as well.
 ### FLEX
 Set `TWEAK_NAME_USE_FLEX=1` to use [FLEX](https://github.com/Flipboard/FLEX).
+### UIDebuggingInformationOverlay
+Set `TWEAK_NAME_USE_OVERLAY=1` to use [UIDebuggingInformationOverlay](http://ryanipete.com/blog/ios/swift/objective-c/uidebugginginformationoverlay/). If you dismiss the overlay window, you can enable it again by tapping the status bar with two fingers.
 ### Extensify Exo
 Set `PACKAGE_FORMAT=exo` to package your project as an [Extensify](https://extensify.io/) Exo instead of a .ipa.
 
