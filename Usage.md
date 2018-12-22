@@ -13,6 +13,16 @@ Make sure that you have [installed](https://github.com/kabiroberai/theos-jailed/
 
 **Note**: Unless specified otherwise, the rest of this page requires that you `cd` into your tweak's root directory before running any commands.
 
+## Using .app files
+
+### As input
+
+Simply pass in a .app file as the value of the `IPA` variable
+
+### As output
+
+Set `OUTPUT_NAME = <name>.app` at the top of your Makefile
+
 ## Adding Resources
 If you want to add custom resources to your project, you can create a `Resources` folder, and add any files to it. If you add an `Info.plist` file to `Resources`, its keys will be **merged** with the app's `Info.plist`. However, since the most common use of merging an `Info.plist` is setting a custom display name and bundle ID, you can also do that using the `DISPLAY_NAME` and `BUNDLE_ID` variables.
 
